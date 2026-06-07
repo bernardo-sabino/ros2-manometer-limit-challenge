@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ros2-manometer
+    network_mode: host
+    volumes:
+      - .:/workspace
+      - ./detections:/workspace/detections
+    environment:
+      - ROS_DOMAIN_ID=0
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    working_dir: /workspace
+    command: ./start.sh

@@ -1,0 +1,8 @@
+detections/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+README*
+assets/
+docker-compose.devices.yml
